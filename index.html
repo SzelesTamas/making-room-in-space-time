@@ -434,7 +434,7 @@
 
         <h2 class="title is-3 has-text-centered mt-6">5D and 7D execution against other planners</h2>
         <p>
-          The same comparison on the higher-order plants is especially revealing. It uses matched N=4/N=8 plans from the crossing, circular-swap, and random-obstacle cases, replayed with time-indexed feedback, TVLQR, LTV-MPC, and NMPC. Each planner row includes only cases where that planner returned a plan; the same scenario, seed, controller, and plant are compared with the Sobolev L-BFGS plan for that scenario and seed.
+          All planners, including Sobolev L-BFGS, generated the compared plans with the same nominal 3D car-pose planning model; 5D and 7D refer to the plants used for closed-loop replay. The comparison uses matched N=4/N=8 plans from the crossing, circular-swap, and random-obstacle cases, replayed with time-indexed feedback, TVLQR, LTV-MPC, and NMPC. Each planner row includes only cases where that planner returned a plan; the same scenario, seed, controller, and plant are compared with the Sobolev L-BFGS plan for that scenario and seed.
         </p>
         <figure class="has-text-centered">
           <img src="./static/images/results/planner-comparison-5d-7d.png" alt="Grouped bars compare each original planner with Sobolev L-BFGS on 5D and 7D plants, showing full team success and vehicle-to-vehicle contact separately." width="100%" loading="lazy">
