@@ -433,6 +433,56 @@
           </tbody>
         </table>
 
+        <h2 class="title is-3 has-text-centered mt-6">5D and 7D execution against other planners</h2>
+        <p>
+          The same comparison on the higher-order plants is especially revealing. It uses matched N=4/N=8 plans from the crossing, circular-swap, and random-obstacle cases, replayed with time-indexed feedback, TVLQR, LTV-MPC, and NMPC. Each planner row includes only cases where that planner returned a plan; the same scenario, seed, controller, and plant are compared with the Sobolev L-BFGS plan for that scenario and seed.
+        </p>
+        <figure class="has-text-centered">
+          <img src="./static/images/results/planner-comparison-5d-7d.png" alt="Grouped bars compare each original planner with Sobolev L-BFGS on 5D and 7D plants, showing full team success and vehicle-to-vehicle contact separately." width="100%" loading="lazy">
+          <figcaption class="is-size-7">Bars show percentages across matched controller rollouts; n is the rollout count for each planner and plant. Full team success and vehicle contact are separate outcomes.</figcaption>
+        </figure>
+
+        <h3 class="title is-4">5D plant</h3>
+        <table class="table is-fullwidth is-striped">
+          <thead>
+            <tr>
+              <th>Planner</th>
+              <th>Paired plans (rollouts)</th>
+              <th>Full team success, planner → Sobolev</th>
+              <th>Vehicle-to-vehicle contact, planner → Sobolev</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>K-CBS</td><td>80 (320)</td><td>0/320 → 22/320 (0.0% → 6.9%)</td><td>123/320 → 0/320 (38.4% → 0.0%)</td></tr>
+            <tr><td>CSDO</td><td>62 (248)</td><td>4/248 → 22/248 (1.6% → 8.9%)</td><td>78/248 → 0/248 (31.5% → 0.0%)</td></tr>
+            <tr><td>db-LaCAM</td><td>53 (212)</td><td>11/212 → 18/212 (5.2% → 8.5%)</td><td>105/212 → 0/212 (49.5% → 0.0%)</td></tr>
+            <tr><td>DB-CBS</td><td>80 (320)</td><td>4/320 → 22/320 (1.2% → 6.9%)</td><td>149/320 → 0/320 (46.6% → 0.0%)</td></tr>
+            <tr><td>DB-ECBS-T</td><td>77 (308)</td><td>0/308 → 22/308 (0.0% → 7.1%)</td><td>141/308 → 0/308 (45.8% → 0.0%)</td></tr>
+            <tr><td>CL-CBS</td><td>41 (164)</td><td>0/164 → 18/164 (0.0% → 11.0%)</td><td>17/164 → 0/164 (10.4% → 0.0%)</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="title is-4">7D plant</h3>
+        <table class="table is-fullwidth is-striped">
+          <thead>
+            <tr>
+              <th>Planner</th>
+              <th>Paired plans (rollouts)</th>
+              <th>Full team success, planner → Sobolev</th>
+              <th>Vehicle-to-vehicle contact, planner → Sobolev</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>K-CBS</td><td>80 (320)</td><td>0/320 → 22/320 (0.0% → 6.9%)</td><td>127/320 → 9/320 (39.7% → 2.8%)</td></tr>
+            <tr><td>CSDO</td><td>62 (248)</td><td>4/248 → 22/248 (1.6% → 8.9%)</td><td>77/248 → 5/248 (31.0% → 2.0%)</td></tr>
+            <tr><td>db-LaCAM</td><td>53 (212)</td><td>4/212 → 18/212 (1.9% → 8.5%)</td><td>109/212 → 3/212 (51.4% → 1.4%)</td></tr>
+            <tr><td>DB-CBS</td><td>80 (320)</td><td>3/320 → 22/320 (0.9% → 6.9%)</td><td>129/320 → 9/320 (40.3% → 2.8%)</td></tr>
+            <tr><td>DB-ECBS-T</td><td>77 (308)</td><td>0/308 → 22/308 (0.0% → 7.1%)</td><td>136/308 → 5/308 (44.2% → 1.6%)</td></tr>
+            <tr><td>CL-CBS</td><td>41 (164)</td><td>0/164 → 18/164 (0.0% → 11.0%)</td><td>17/164 → 0/164 (10.4% → 0.0%)</td></tr>
+          </tbody>
+        </table>
+        <p class="is-size-7">Across these matched rollouts, vehicle-to-vehicle contact fell from 613/1,572 to 0/1,572 on the 5D plant, and from 595/1,572 to 31/1,572 on the 7D plant. Full team success is stricter: it also requires every vehicle to satisfy its terminal goal tolerances.</p>
+
       </div>
     </div>
   </div>
