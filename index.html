@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="MANGO: Multi-Agent Navigation with Gradient Optimization. Multi-agent vehicle paths refined in a shared space-time energy field with Sobolev L-BFGS.">
+  <meta name="keywords" content="MANGO, multi-agent planning, space-time energy field, Sobolev optimization, L-BFGS">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MANGO · Space-Time Energy Fields with Sobolev L-BFGS</title>
+
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="#">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          Explore Results
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="#results-carousel">
+            From seed to plan
+          </a>
+          <a class="navbar-item" href="#interpolation-slider">
+            Follow the refinement
+          </a>
+          <a class="navbar-item" href="#takeaway">
+            What transfers to execution?
+          </a>
+          <a class="navbar-item" href="#n64-showcase">
+            64-agent highlights
+          </a>
+          <a class="navbar-item" href="#intersection-showcase">
+            Four-way intersection
+          </a>
+          <a class="navbar-item" href="https://nerfies.github.io">
+            Nerfies template
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">MANGO</h1>
+          <h2 class="subtitle is-4">Space-time energy fields with Sobolev L-BFGS</h2>
+          <p class="is-size-5 mb-4"><strong>M</strong>ulti-<strong>A</strong>gent <strong>N</strong>avigation with <strong>G</strong>radient <strong>O</strong>ptimization</p>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              Tamás Széles<sup>1</sup>,</span>
+            <span class="author-block">
+              Balázs Németh<sup>1</sup>,</span>
+            <span class="author-block">
+              Csaba Budai<sup>2</sup>
+            </span>
+          </div>
+
+          <div class="publication-authors is-size-6 has-text-grey mt-3">
+            <p class="mb-1"><sup>1</sup> HUN-REN SZTAKI · Systems and Control Laboratory · Budapest, Hungary</p>
+            <p class="mb-1"><sup>2</sup> Budapest University of Technology and Economics (BME) · Faculty of Mechanical Engineering (GPK) · Department of Mechatronics, Optics and Mechanical Engineering Informatics (MOGI)</p>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a aria-disabled="true" title="Paper PDF placeholder"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>PDF</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <span class="link-block">
+                <a aria-disabled="true" title="YouTube link placeholder"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>YouTube</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a aria-disabled="true" title="GitHub link placeholder"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>GitHub</span>
+                  </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" autoplay muted loop playsinline height="100%">
+        <source src="./static/videos/optimization-progress.mp4"
+                type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        One eight-agent circular swap: independent A* routes become a refined car-pose plan over 527 Sobolev L-BFGS iterations.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">One path from initialization to execution</h2>
+      <p class="subtitle has-text-centered">The same N=8 circular-swap task, shown at each stage.</p>
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item item-steve">
+          <video id="astar-seed" controls muted playsinline preload="metadata" height="100%">
+            <source src="./static/videos/astar-seed.mp4"
+                    type="video/mp4">
+          </video>
+          <p class="has-text-centered">1 · Independent A* seed</p>
+        </div>
+        <div class="item item-chair-tp">
+          <video id="refined-plan" controls muted playsinline preload="metadata" height="100%">
+            <source src="./static/videos/refined-plan.mp4"
+                    type="video/mp4">
+          </video>
+          <p class="has-text-centered">2 · Sobolev L-BFGS plan</p>
+        </div>
+        <div class="item item-shiba">
+          <video id="tvlqr-3d" controls muted playsinline preload="metadata" height="100%">
+            <source src="./static/videos/tvlqr-3d.mp4"
+                    type="video/mp4">
+          </video>
+          <p class="has-text-centered">3 · TVLQR on the 3D plant · goal reached, no contact</p>
+        </div>
+        <div class="item item-toby">
+          <video id="tvlqr-7d" controls muted playsinline preload="metadata" height="100%">
+            <source src="./static/videos/tvlqr-7d.mp4"
+                    type="video/mp4">
+          </video>
+          <p class="has-text-centered">4 · TVLQR on the 7D plant · no contact, goal tolerance missed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">From independent routes to a shared space-time plan</h2>
+        <div class="content has-text-justified">
+          <p>
+            MANGO draws on the repulsive-curve perspective for multi-agent planning, with a shared energy field over space and time as its central representation. This lets the optimizer reason about all vehicle paths together rather than treating each route in isolation.
+          </p>
+          <p>
+            Each candidate trajectory contributes to a smooth density field over x, y, and time. The shared field defines inter-vehicle repulsion; each vehicle's own contribution is removed when computing its interaction. A Sobolev H¹ operator smooths the gradient direction, and limited-memory BFGS uses recent curvature information to choose updates for all trajectories together.
+          </p>
+          <p>
+            Across 80 A*-seeded crossing, circular-swap, and random-obstacle tasks with four or eight vehicles, all 80 refined plans had positive sampled vehicle clearance. The median per-vehicle spatial allowance was 0.558 m for four vehicles and 0.205 m for eight. These sampled geometric margins are not continuous-time safety certificates.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+    <!-- Execution result. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Collision avoidance is the primary execution outcome</h2>
+        <div class="content has-text-justified">
+          <p>For this result, a rollout is collision-free only if it has neither vehicle-to-vehicle nor vehicle-to-obstacle contact. Goal tolerance is reported separately. Across 80 N=4/N=8 plans and four controllers, 308/320 rollouts were collision-free on the 3D plant (96.3%), and 293/320 on both the nominal 5D and tested 7D plants (91.6% each).</p>
+          <p>The gap in strict team completion is mostly terminal precision: on each dynamic plant, 271/320 rollouts were collision-free but missed at least one goal tolerance. Only 22/320 met both criteria. Vehicle-to-vehicle contact occurred in 0/320 3D, 0/320 5D, and 9/320 7D rollouts. The representative N=8 7D TVLQR clip above completes the full reference without contact but misses the terminal position tolerance.</p>
+        </div>
+        <div class="columns">
+          <div class="column">
+            <h3 class="title is-4">3D plant</h3>
+            <p class="is-size-3">96.3%</p>
+            <p>collision-free · 308 / 320</p>
+            <p>0 vehicle contacts · 12 obstacle contacts</p>
+            <p>Full team success: 308 / 320</p>
+          </div>
+          <div class="column">
+            <h3 class="title is-4">5D plant</h3>
+            <p class="is-size-3">91.6%</p>
+            <p>collision-free · 293 / 320</p>
+            <p>0 vehicle contacts · 27 obstacle contacts</p>
+            <p>Full team success: 22 / 320 · 271 goal-only misses</p>
+          </div>
+          <div class="column">
+            <h3 class="title is-4">7D plant</h3>
+            <p class="is-size-3">91.6%</p>
+            <p>collision-free · 293 / 320</p>
+            <p>9 vehicle contacts · 18 obstacle contacts</p>
+            <p>Full team success: 22 / 320 · 271 goal-only misses</p>
+          </div>
+        </div>
+        <h3 class="title is-4 has-text-centered">Why strict team success is lower</h3>
+        <p class="has-text-centered">In the chart, green plus blue is collision-free: blue means that only the goal tolerance failed. Red marks vehicle contact; orange marks obstacle contact or its planner-side proxy.</p>
+        <figure>
+          <img src="./static/images/results/outcome-primary-partition-n4-n8.png"
+               alt="Disjoint outcome breakdown for N=4 and N=8: Sobolev-L-BFGS failures are mostly collision-free goal-tolerance misses on the 5D and 7D plants."
+               width="100%">
+          <figcaption class="has-text-centered is-size-7">N=4/N=8 replay outcomes pooled across available plans, three plants, and four controllers. N=2 is excluded. Planner-side obstacle contacts are a proxy; Sobolev obstacle contacts are measured directly.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <!--/ Execution result. -->
+
+    <section class="section" id="n64-showcase">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">64 vehicles · 5D plans, 7D execution</h2>
+        <div class="content has-text-centered">
+          <p>Three large-scale circular demonstrations from the Sobolev L-BFGS pipeline. The left panels show refined 5D references; the right panels show 7D closed-loop execution. Every featured replay completed its full horizon without sampled vehicle-to-vehicle contact. Goal-tolerance completion is reported separately.</p>
+        </div>
+
+        <article class="box">
+          <h3 class="title is-4">64 agents exchange antipodal positions on one ring</h3>
+          <p>All vehicles start around the same 10.8 m radius circle and target the diametrically opposite slot.</p>
+          <div class="columns is-vcentered">
+            <div class="column">
+              <p class="has-text-centered has-text-weight-semibold">5D Sobolev L-BFGS plan · 2,000 iterations</p>
+              <figure>
+                <img class="n64-showcase-media" src="./static/images/results/n64-antipodal-circle-swap-5d-plan.png" alt="The 64 optimized 5D vehicle paths for a single-ring antipodal circle swap." loading="lazy">
+                <figcaption class="has-text-centered is-size-7">Colored paths run from filled start markers to outlined antipodal goal markers.</figcaption>
+              </figure>
+            </div>
+            <div class="column">
+              <p class="has-text-centered has-text-weight-semibold">7D TVLQR closed-loop replay</p>
+              <figure>
+                <video class="n64-showcase-media" controls muted loop playsinline preload="metadata">
+                  <source src="./static/videos/n64-antipodal-circle-swap-tvlqr-7d.mp4" type="video/mp4">
+                </video>
+                <figcaption class="has-text-centered is-size-7">Full 14.45 s replay on the 7D plant.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p><strong>Collision result:</strong> TVLQR completed the full replay with no vehicle-to-vehicle collision detected at 0.01 s plant samples. Under the configured position, heading, and speed tolerances, 2/64 vehicles met all three. This is a collision-free full-horizon demonstration; it is not full-team goal completion.</p>
+        </article>
+
+        <article class="box">
+          <h3 class="title is-4">Two separated circles trade places</h3>
+          <div class="columns is-vcentered">
+            <div class="column">
+              <p class="has-text-centered has-text-weight-semibold">5D Sobolev plan</p>
+              <figure>
+                <img class="n64-showcase-media" src="./static/images/results/n64-two-circles-5d-plan.png" alt="The refined 5D routes for 64 vehicles exchanging antipodal positions between two separated circles." loading="lazy">
+                <figcaption class="has-text-centered is-size-7">Sobolev-refined reference, initialized with independent Reeds–Shepp paths.</figcaption>
+              </figure>
+            </div>
+            <div class="column">
+              <p class="has-text-centered has-text-weight-semibold">7D closed-loop playback · TVLQR</p>
+              <figure>
+                <img class="n64-showcase-media" src="./static/videos/n64-two-circles-tvlqr-7d.gif" alt="Animated 7D TVLQR replay of the 64-vehicle two-circle swap." loading="lazy">
+                <figcaption class="has-text-centered is-size-7">28.90 s half-speed replay; TVLQR tracks the same 5D reference on the 7D plant.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p><strong>Collision result:</strong> no sampled vehicle-to-vehicle contact was detected in the 7D replays. Full-goal counts out of 64 for the reported controllers were: feedback 19, TVLQR 3, LTV-MPC 0, and NMPC 29.</p>
+        </article>
+
+        <article class="box">
+          <h3 class="title is-4">A cyclic transfer across four concentric rings</h3>
+          <div class="columns is-vcentered">
+            <div class="column">
+              <p class="has-text-centered has-text-weight-semibold">5D Sobolev plan · iteration 1,020</p>
+              <figure>
+                <img class="n64-showcase-media" src="./static/images/results/n64-four-ring-cyclic-5d-plan.png" alt="Top-down view of the refined 5D trajectories for 64 vehicles transferring between four concentric rings." loading="lazy">
+                <figcaption class="has-text-centered is-size-7">Sixteen vehicles start on each ring; the inner group moves outward and the other groups move inward by one ring.</figcaption>
+              </figure>
+            </div>
+            <div class="column">
+              <p class="has-text-centered has-text-weight-semibold">7D TVLQR execution</p>
+              <figure>
+                <img class="n64-showcase-media" src="./static/videos/n64-four-ring-tvlqr-7d.gif" alt="Animated 7D TVLQR execution of the 64-vehicle cyclic transfer across four concentric rings." loading="lazy">
+                <figcaption class="has-text-centered is-size-7">The saved reference was replayed at half speed for 6.42 s.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p><strong>Collision result:</strong> the sampled 5D plan audit and the full 7D TVLQR replay both had zero vehicle contacts. TVLQR completed the replay; 44/64 vehicles met every goal tolerance. The other 20 met position and heading tolerances and missed only the terminal speed tolerance.</p>
+        </article>
+
+        <p class="is-size-7 has-text-centered">These are selected, deterministic demonstrations rather than a multi-scenario success-rate estimate. Collision checks use 0.01 s samples and do not certify continuous-time safety.</p>
+      </div>
+    </section>
+
+    <section class="section" id="intersection-showcase">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">A 16-agent four-way intersection</h2>
+        <p class="subtitle has-text-centered">Sixteen cars approach from all four directions, then turn or continue straight through a tight, obstacle-defined junction.</p>
+        <article class="box">
+          <div class="columns is-vcentered">
+            <div class="column">
+              <p class="has-text-centered has-text-weight-semibold">Optimized 5D reference and 7D TVLQR paths</p>
+              <figure>
+                <img class="n64-showcase-media" src="./static/images/results/n16-four-way-intersection-5d-plan-7d-execution.png" alt="Optimized 5D reference paths shown dashed and actual 7D TVLQR paths shown solid through a four-way intersection with corner blockers." loading="lazy">
+                <figcaption class="has-text-centered is-size-7">Dashed paths are the optimized 5D reference; solid paths are the 7D TVLQR execution.</figcaption>
+              </figure>
+            </div>
+            <div class="column">
+              <p class="has-text-centered has-text-weight-semibold">7D TVLQR execution · 32 s horizon</p>
+              <figure>
+                <video class="n64-showcase-media" controls muted loop playsinline preload="metadata">
+                  <source src="./static/videos/n16-four-way-intersection-tvlqr-7d.mp4" type="video/mp4">
+                </video>
+                <figcaption class="has-text-centered is-size-7">Sixteen vehicles negotiate the intersection with short motion trails.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p><strong>Result:</strong> the full 32 s TVLQR replay completed with no sampled vehicle-to-vehicle or vehicle-to-obstacle collision. All 16/16 cars met the configured terminal position, heading, and speed tolerances.</p>
+          <p class="is-size-7">The 24×24 m scene has four 10×10 m corner blocks and four 0.9 m corner blockers. The 5D optimizer's saved checkpoint was iteration 1,240; the 7D rollout's maximum XY tracking error was 1.12 m. Collision checks use 0.01 s samples and are not a continuous-time guarantee.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">3D execution against other planners</h2>
+        <div class="content has-text-justified">
+          <p>
+            Each planner is compared with Sobolev L-BFGS on the exact same scenario and seed, using the 3D plant and all four controllers. Vehicle-to-vehicle contact is the primary coordination metric; full team success additionally requires every agent to meet its goal tolerance. A planner is included only when it returned a plan for that case, so the paired sample size varies. Percentages are across controller rollouts, and the parenthesized count is the number of paired plan instances. Random-obstacle results combine the sparse and dense fields.
+          </p>
+        </div>
+
+        <h3 class="title is-4">Crossing</h3>
+        <table class="table is-fullwidth is-striped">
+          <thead>
+            <tr>
+              <th>Planner</th>
+              <th>Paired plans (rollouts)</th>
+              <th>Full team success, planner → Sobolev</th>
+              <th>Vehicle-to-vehicle contact, planner → Sobolev</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>K-CBS</td><td>20 (80)</td><td>87.5% → 100%</td><td>1.2% → 0%</td></tr>
+            <tr><td>CSDO</td><td>20 (80)</td><td>0% → 100%</td><td>51.2% → 0%</td></tr>
+            <tr><td>db-LaCAM</td><td>17 (68)</td><td>63.2% → 100%</td><td>36.8% → 0%</td></tr>
+            <tr><td>DB-CBS</td><td>20 (80)</td><td>43.8% → 100%</td><td>51.2% → 0%</td></tr>
+            <tr><td>DB-ECBS-T</td><td>20 (80)</td><td>47.5% → 100%</td><td>51.2% → 0%</td></tr>
+            <tr><td>CL-CBS</td><td>5 (20)</td><td>100% → 100%</td><td>0% → 0%</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="title is-4">Circular swap</h3>
+        <table class="table is-fullwidth is-striped">
+          <thead>
+            <tr>
+              <th>Planner</th>
+              <th>Paired plans (rollouts)</th>
+              <th>Full team success, planner → Sobolev</th>
+              <th>Vehicle-to-vehicle contact, planner → Sobolev</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>K-CBS</td><td>20 (80)</td><td>73.8% → 100%</td><td>21.2% → 0%</td></tr>
+            <tr><td>CSDO</td><td>20 (80)</td><td>0% → 100%</td><td>45.0% → 0%</td></tr>
+            <tr><td>db-LaCAM</td><td>15 (60)</td><td>93.3% → 100%</td><td>6.7% → 0%</td></tr>
+            <tr><td>DB-CBS</td><td>20 (80)</td><td>55.0% → 100%</td><td>45.0% → 0%</td></tr>
+            <tr><td>DB-ECBS-T</td><td>20 (80)</td><td>55.0% → 100%</td><td>40.0% → 0%</td></tr>
+            <tr><td>CL-CBS</td><td>10 (40)</td><td>100% → 100%</td><td>0% → 0%</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="title is-4">Random obstacles</h3>
+        <table class="table is-fullwidth is-striped">
+          <thead>
+            <tr>
+              <th>Planner</th>
+              <th>Paired plans (rollouts)</th>
+              <th>Full team success, planner → Sobolev</th>
+              <th>Vehicle-to-vehicle contact, planner → Sobolev</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>K-CBS</td><td>40 (160)</td><td>76.2% → 92.5%</td><td>6.2% → 0%</td></tr>
+            <tr><td>CSDO</td><td>22 (88)</td><td>18.2% → 90.9%</td><td>27.3% → 0%</td></tr>
+            <tr><td>db-LaCAM</td><td>21 (84)</td><td>78.6% → 100%</td><td>14.3% → 0%</td></tr>
+            <tr><td>DB-CBS</td><td>40 (160)</td><td>70.6% → 92.5%</td><td>11.9% → 0%</td></tr>
+            <tr><td>DB-ECBS-T</td><td>37 (148)</td><td>62.8% → 91.9%</td><td>27.0% → 0%</td></tr>
+            <tr><td>CL-CBS</td><td>26 (104)</td><td>100% → 100%</td><td>0% → 0%</td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+
+      <!-- Visual Effects. -->
+      <div class="column">
+        <div class="content">
+          <h2 class="title is-3">What improved in the planned geometry?</h2>
+          <p>
+            All 80 refined N=4/N=8 paths in the crossing, circular-swap, and random-obstacle cases had positive sampled vehicle clearance. The optimization kept the configured horizon fixed, so the added room came from changing the joint space-time paths rather than extending their schedule.
+          </p>
+          <img src="./static/images/results/car-pose-n08-circular-swap.png" alt="N=8 circular-swap A* seed and refined Sobolev L-BFGS plan." width="100%">
+        </div>
+      </div>
+      <!--/ Visual Effects. -->
+
+      <!-- Matting. -->
+      <div class="column">
+          <h2 class="title is-3">Why do goal misses remain?</h2>
+        <div class="columns is-centered">
+          <div class="column content">
+            <p>
+              The planner optimizes planar pose paths. A 5D or 7D truth plant also evolves speed, steering response, and lateral dynamics, so the controller must realize the geometric reference using a different state evolution. The replay breakdown shows that most non-completions on these plants are contact-free runs that miss a terminal goal tolerance. Improving endpoint accuracy is therefore a distinct next step from preserving collision avoidance.
+            </p>
+            <img src="./static/images/results/planning-model-n08-lbfgs-progress.png" alt="Optimization progress for the N=8 Sobolev L-BFGS circular-swap case." width="100%">
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!--/ Matting. -->
+
+    <!-- Animation. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Optimization progress</h2>
+
+        <!-- Interpolating. -->
+        <h3 class="title is-4">Scrub through a saved optimization</h3>
+        <div class="content has-text-justified">
+          <p>
+            Scrub through 240 snapshots from the same N=8 circular-swap L-BFGS run shown above. The left panel is the independent A* seed; the right panel is the saved final candidate after 527 iterations.
+          </p>
+        </div>
+        <div class="columns is-vcentered interpolation-panel">
+          <div class="column is-3 has-text-centered">
+            <img src="./static/images/interpolate_start.jpg"
+                 class="interpolation-image"
+                 alt="Interpolate start reference image."/>
+            <p>Initial trajectory</p>
+          </div>
+          <div class="column interpolation-video-column">
+            <div id="interpolation-image-wrapper">
+              Loading...
+            </div>
+            <input class="slider is-fullwidth is-large is-info"
+                   id="interpolation-slider"
+                   step="1" min="0" max="100" value="0" type="range">
+          </div>
+          <div class="column is-3 has-text-centered">
+            <img src="./static/images/interpolate_end.jpg"
+                 class="interpolation-image"
+                 alt="Interpolation end reference image."/>
+            <p class="is-bold">Later iteration</p>
+          </div>
+        </div>
+        <br/>
+        <!--/ Interpolating. -->
+
+      </div>
+    </div>
+    <!--/ Animation. -->
+
+
+    <!-- Main takeaway. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+          <h2 class="title is-3">The central result</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            Joint space-time refinement substantially improves the sampled geometry of many independently seeded multi-agent plans. In the N=4/N=8 replay cohort, collision-free execution was 96.3% on 3D and 91.6% on each dynamic plant. Vehicle-to-vehicle contact was absent on 3D and 5D and occurred in 9/320 7D rollouts.
+          </p>
+          <p>
+            The strict team-success number also requires every vehicle to reach its goal tolerance. On both 5D and 7D, 271/320 rollouts were contact-free but missed that terminal tolerance; only 22/320 met both conditions. The result is strong collision avoidance on this cohort, with goal precision on the dynamic plants as the main remaining weakness.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Concurrent Work. -->
+
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         aria-disabled="true" title="Paper PDF placeholder">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" aria-disabled="true" title="Project GitHub placeholder">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This means you are free to borrow the <a
+              href="https://github.com/nerfies/nerfies.github.io">source code</a> of this website,
+            we just ask that you link back to this page in the footer.
+            Please remember to remove the analytics code included in the header of the website which
+            you do not want on your website.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
